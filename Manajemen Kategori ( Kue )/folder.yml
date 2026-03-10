@@ -1,0 +1,7 @@
+info:
+  name: Manajemen Kategori ( Kue )
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

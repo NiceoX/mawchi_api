@@ -1,0 +1,20 @@
+info:
+  name: Update Status Transaksi
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: http://localhost:5000/api/transaksi/status/69b012e12dd302208c2a7157
+  body:
+    type: form-urlencoded
+    data:
+      - name: status
+        value: Menunggu Konfirmasi Pembayaran
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

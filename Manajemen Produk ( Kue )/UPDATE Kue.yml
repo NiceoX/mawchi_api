@@ -1,0 +1,37 @@
+info:
+  name: UPDATE Kue
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: http://localhost:5000/api/kue
+  body:
+    type: multipart-form
+    data:
+      - name: namaKue
+        type: text
+        value: Chesscake Blueberry
+      - name: kategori
+        type: text
+        value: Chesscake
+      - name: harga
+        type: text
+        value: "155000"
+      - name: stok
+        type: text
+        value: "87"
+      - name: deskripsi
+        type: text
+        value: Ini deskripsi Chesscake Blueberry
+      - name: gambar
+        type: file
+        value:
+          - C:\Users\ASUS\Downloads\ekik\gambar_produk\chesscake_blueberry.jpeg
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

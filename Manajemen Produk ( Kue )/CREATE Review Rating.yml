@@ -1,0 +1,15 @@
+info:
+  name: "CREATE Review Rating "
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:5000/api/kue
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,4 @@
+name: url_api
+variables:
+  - name: url_backend
+    value: http://localhost:5000/

@@ -1,0 +1,33 @@
+info:
+  name: CREATE Kue
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:5000/api/kue
+  body:
+    type: multipart-form
+    data:
+      - name: namaKue
+        type: text
+        value: Mochi Original
+      - name: kategori
+        type: text
+        value: Mochi
+      - name: harga
+        type: text
+        value: "10000"
+      - name: stok
+        type: text
+        value: "50"
+      - name: deskripsi
+        type: text
+        value: Ini deskripsi Mochi
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

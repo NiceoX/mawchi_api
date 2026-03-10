@@ -1,0 +1,78 @@
+opencollection: 1.0.0
+
+info:
+  name: mawchi_api
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+docs:
+  content: |
+    ---
+
+    ## Dokumentasi API Mawchi.id
+
+    **Informasi Umum:**
+
+    * **Base URL:** `http://localhost:5000/api`
+    * **Format Data:** JSON (Kecuali endpoint upload file menggunakan `multipart/form-data`)
+    * **Autentikasi:** Cookie-based JWT
+
+    ---
+
+    ### 1. Autentikasi (`/auth`)
+
+    * **POST** `/register`: Pendaftaran user baru.
+    * **POST** `/login`: Login sistem (menyimpan token di cookie).
+    * **POST** `/logout`: Menghapus session/cookie.
+    * **GET** `/me`: Mengambil data profil user yang sedang login.
+
+    ### 2. Produk & Kategori (`/kue`, `/categories`)
+
+    * **GET** `/kue`: Mengambil semua list produk. (Query: `?search=...&kategori=...`)
+    * **GET** `/kue/:id`: Detail produk tunggal beserta review.
+    * **POST** `/kue`: Tambah produk baru (Admin Only - Multipart).
+    * **PUT** `/kue/:id`: Update data atau stok produk (Admin Only).
+    * **DELETE** `/kue/:id`: Soft delete produk (Admin Only).
+    * **GET** `/categories`: Mengambil semua kategori. (Query: `?search=...`)
+
+    ### 3. Transaksi & Pembayaran (`/transaksi`)
+
+    * **POST** `/proses`: Checkout instan (Kirim items JSON string + File bukti transfer).
+    * **GET** `/detail/:id`: Detail satu transaksi (Struk digital).
+    * **GET** `/user/:userId`: Riwayat transaksi milik user tertentu. (Query: `?status=...`)
+    * **GET** `/all`: List seluruh transaksi masuk (Admin Only).
+    * **PUT** `/status/:id`: Update status transaksi (Admin Only).
+
+    ### 4. Notifikasi (`/notifications`)
+
+    * **GET** `/`: Mengambil daftar notifikasi milik user.
+    * **PUT** `/read-all`: Menandai semua notifikasi sebagai terbaca.
+    * **PUT** `/:id/read`: Menandai satu notifikasi tertentu sebagai terbaca.
+
+    ### 5. Manajemen User (`/users`)
+
+    * **GET** `/all`: List seluruh pelanggan (Admin Only).
+    * **GET** `/detail/:id`: Profil lengkap user disertai statistik belanja (Admin Only).
+    * **PUT** `/update/:id`: Update identitas (Nama, Email, Alamat, No HP) & Ganti Password (membutuhkan `oldPassword` dan `newPassword`).
+
+    ### 6. Log Sistem (`/logs`)
+
+    * **GET** `/`: Melihat riwayat aktivitas admin/sistem (Admin Only).
+
+    ---
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
